@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>📋 Message Board</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background: #f8f8f8;
+      text-align: center;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      font-size: 16px;
+    }
+    #messages {
+      margin-top: 30px;
+      text-align: left;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px #ccc;
+    }
+    .msg {
+      margin-bottom: 15px;
+      border-bottom: 1px dashed #ddd;
+      padding-bottom: 5px;
+    }
+    .msg strong {
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📋 Message Board</h1>
+  <p>Leave a message!</p>
+
+  <input type="text" id="name" placeholder="Your name" />
+  <input type="text" id="message" placeholder="Your message" />
+  <button onclick="addMessage()">Post</button>
+  <button onclick="clearMessages()">🧹 Clear All</button>
+
+  <div id="messages"></div>
+
+  <script>
+    const messageDiv = document.getElementById("messages");
+
+    function loadMessages() {
+      const stored = JSON.parse(localStorage.getItem("messages")) || [];
+      messageDiv.innerHTML = "";
+      stored.forEach(msg => {
+        const el = document.createElement("div");
+        el.className = "msg";
+        el.innerHTML = `<strong>${msg.name}</strong>: ${msg.text}`;
+        messageDiv.appendChild(el);
+      });
+    }
+
+    function addMessage() {
+      const name = document.getElementById("name").value.trim();
+      const text = document.getElementById("message").value.trim();
+
+      if (!name || !text) return alert("Please enter both name and message!");
+
+      const messages = JSON.parse(localStorage.getItem("messages")) || [];
+      messages.push({ name, text });
+      localStorage.setItem("messages", JSON.stringify(messages));
+
+      document.getElementById("name").value = "";
+      document.getElementById("message").value = "";
+      loadMessages();
+    }
+
+    function clearMessages() {
+      if (confirm("Are you sure you want to delete all messages?")) {
+        localStorage.removeItem("messages");
+        loadMessages();
+      }
+    }
+
+    // Load on page start
+    loadMessages();
+  </script>
+
+</body>
+</html>
